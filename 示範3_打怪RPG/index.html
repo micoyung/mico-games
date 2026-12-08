@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#231630">
+  <title>勇者試煉｜大學勞工法令 RPG</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="questions.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <a id="adventure-return" href="../index.html" target="_top"
+    style="display:inline-flex;align-items:center;min-height:44px;margin-inline:clamp(12px,4vw,48px);color:inherit;font-weight:700"
+    onclick="if (parent !== window &amp;&amp; location.hash === '#adventure-play') { event.preventDefault(); parent.postMessage('adventure:return', '*'); }">← 回到大地圖</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/items/crystal.png" alt="" width="40" height="40">
+        <span>勞工法令</span>
+        <span class="brand-separator" aria-hidden="true"></span>
+        <span class="brand-mode">勇者試煉</span>
+      </div>
+      <button id="rules-button" type="button" class="button button-outline">玩法說明</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="intro" aria-labelledby="title">
+      <div class="cover">
+        <div class="cover-copy">
+          <p class="eyebrow">大學勞工法令 RPG</p>
+          <div class="title-board">
+            <img src="assets/items/title-plaque.png" alt="">
+            <h1 id="title">勇者試煉</h1>
+          </div>
+          <p class="cover-lead">以法令知識施展魔法，<br class="cover-break">迎戰五道奇幻關卡。</p>
+          <button id="start-button" type="button" class="button button-gold">開始試煉</button>
+        </div>
+        <div class="cover-figures" aria-hidden="true">
+          <img class="cover-wolf" src="assets/characters/wolf.png" alt="">
+          <img class="cover-wizard" src="assets/characters/wizard.png" alt="">
+        </div>
+        <div class="cover-summary" aria-label="試煉規格">
+          <span><strong id="intro-stages"></strong> 道關卡</span>
+          <span><strong id="intro-questions"></strong> 題四選一</span>
+          <span><strong id="intro-hp"></strong> 初始 HP</span>
+        </div>
+      </div>
+      <section class="route-section" aria-labelledby="route-heading">
+        <h2 id="route-heading">試煉路線</h2>
+        <ol id="route" class="route"></ol>
+      </section>
+    </section>
+
+    <section id="battle" hidden aria-labelledby="battle-heading">
+      <div class="screen-title">
+        <div>
+          <p id="battle-stage" class="eyebrow"></p>
+          <h1 id="battle-heading"></h1>
+        </div>
+        <ol id="battle-route" class="battle-route" aria-label="關卡進度"></ol>
+      </div>
+      <div id="arena" class="arena">
+        <div class="arena-hud">
+          <div class="fighter-status player-status">
+            <div class="status-line"><strong>魔法師</strong><span id="player-hp-text"></span></div>
+            <progress id="player-hp" aria-label="魔法師生命值"></progress>
+          </div>
+          <div class="fighter-status enemy-status">
+            <div class="status-line"><strong id="enemy-name"></strong><span id="enemy-hp-text"></span></div>
+            <progress id="enemy-hp" aria-label="怪物生命值"></progress>
+          </div>
+        </div>
+        <div class="arena-figures">
+          <img id="battle-wizard" class="battle-wizard" src="assets/characters/wizard.png" alt="">
+          <img id="battle-enemy" class="battle-enemy" alt="">
+        </div>
+      </div>
+      <div class="status-strip" aria-label="玩家狀態">
+        <span>金幣 <strong id="battle-gold"></strong></span>
+        <span>攻擊力 <strong id="battle-power"></strong></span>
+        <span>復活符 <strong id="battle-charm"></strong></span>
+      </div>
+
+      <article class="question-card">
+        <div class="question-meta">
+          <p id="question-progress" class="eyebrow"></p>
+          <span id="question-stage-position" class="question-position"></span>
+        </div>
+        <h2 id="question-heading" tabindex="-1"></h2>
+        <div id="choices" class="choices" role="group" aria-labelledby="question-heading"></div>
+        <div id="answer-footer" class="answer-footer" hidden>
+          <div id="answer-feedback" class="feedback" role="status" tabindex="-1">
+            <p id="answer-summary" class="feedback-title"></p>
+            <p id="answer-detail"></p>
+          </div>
+          <button id="next-button" type="button" class="button button-dark"></button>
+        </div>
+      </article>
+    </section>
+
+    <section id="shop" hidden aria-labelledby="shop-heading">
+      <div id="shop-banner" class="shop-banner">
+        <p id="shop-stage" class="eyebrow"></p>
+        <h1 id="shop-heading" tabindex="-1">旅途商店</h1>
+        <p id="shop-lead"></p>
+      </div>
+      <div class="status-strip shop-status" aria-label="補給狀態">
+        <span>金幣 <strong id="shop-gold"></strong></span>
+        <span>生命值 <strong id="shop-hp"></strong></span>
+        <span>攻擊力 <strong id="shop-power"></strong></span>
+        <span>復活符 <strong id="shop-charm"></strong></span>
+      </div>
+      <div id="shop-items" class="shop-items"></div>
+      <div class="shop-actions">
+        <p id="shop-message" role="status"></p>
+        <button id="leave-shop" type="button" class="button button-dark"></button>
+      </div>
+    </section>
+
+    <section id="result" hidden aria-labelledby="result-heading">
+      <div id="result-banner" class="result-banner">
+        <div>
+          <p class="eyebrow">勇者試煉成績</p>
+          <h1 id="result-heading" tabindex="-1"></h1>
+          <p id="result-reason"></p>
+        </div>
+        <img src="assets/characters/wizard.png" alt="">
+      </div>
+      <dl class="result-stats">
+        <div><dt>總分</dt><dd id="result-score"></dd></div>
+        <div><dt>答對題數</dt><dd id="result-correct"></dd></div>
+        <div><dt>已完成關卡</dt><dd id="result-stages"></dd></div>
+        <div><dt>剩餘 HP</dt><dd id="result-hp"></dd></div>
+      </dl>
+      <p id="result-answered" class="result-answered"></p>
+      <div class="result-actions">
+        <button id="retry-button" type="button" class="button button-dark">重新挑戰</button>
+        <button id="home-button" type="button" class="button button-paper">返回首頁</button>
+      </div>
+      <section class="review" aria-labelledby="review-heading">
+        <h2 id="review-heading">錯題回顧</h2>
+        <p id="review-empty" hidden>這輪作答全部正確。</p>
+        <ol id="review-list"></ol>
+      </section>
+    </section>
+
+    <footer class="source">題目來源　《練習題庫.docx》〈勞資事務師模擬試題解析（109/04）〉</footer>
+  </main>
+
+  <dialog id="rules" aria-labelledby="rules-heading">
+    <form method="dialog" class="rules-content">
+      <h2 id="rules-heading">玩法說明</h2>
+      <ol id="rules-list"></ol>
+      <button type="submit" class="button button-dark" autofocus>關閉說明</button>
+    </form>
+  </dialog>
+</body>
+</html>

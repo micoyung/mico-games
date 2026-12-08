@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e7">
+  <title>勞工事件對對碰</title>
+  <link rel="stylesheet" href="game.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <a id="adventure-return" href="../index.html" target="_top"
+    style="display:inline-flex;align-items:center;min-height:44px;margin-inline:clamp(12px,4vw,48px);color:inherit;font-weight:700"
+    onclick="if (parent !== window &amp;&amp; location.hash === '#adventure-play') { event.preventDefault(); parent.postMessage('adventure:return', '*'); }">← 回到大地圖</a>
+  <header class="hero">
+    <div class="hero-title">
+      <h1>勞工事件對對碰</h1>
+    </div>
+    <p>把事件卷軸拖到最直接相關的法令</p>
+  </header>
+
+  <main class="game">
+    <div class="toolbar">
+      <div class="progress-group">
+        <span id="progress-label">已配對 <strong id="score">0 / 12</strong></span>
+        <progress id="progress" value="0" max="12" aria-labelledby="progress-label"></progress>
+      </div>
+      <p id="feedback" role="status" aria-live="polite" aria-atomic="true">也可以先點事件，再點法令。</p>
+      <button class="restart" id="restart" type="button">重新開始</button>
+    </div>
+
+    <div class="board">
+      <section class="law-column" aria-labelledby="laws-heading">
+        <h2 id="laws-heading">勞動法令</h2>
+        <div id="laws" class="laws"></div>
+      </section>
+
+      <section class="event-column" aria-labelledby="events-heading">
+        <h2 id="events-heading">事件卷軸</h2>
+        <div id="events" class="events"></div>
+        <div id="cleared" class="cleared" hidden>
+          <div class="seal" aria-hidden="true">過關</div>
+          <h3 tabindex="-1">全部配對成功！</h3>
+          <p>點選法令下方的紅章，可回顧案例與條文。</p>
+          <button class="restart" id="play-again" type="button">再玩一次</button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="sources">
+      <details>
+        <summary>法規來源</summary>
+        <ul id="sources"></ul>
+      </details>
+      <p>案例為課堂練習設計。請依題目要判斷的權利、給付或程序配對。</p>
+    </footer>
+    <noscript>請啟用瀏覽器的 JavaScript 後再重新載入。</noscript>
+  </main>
+
+  <dialog id="review" aria-labelledby="review-title">
+    <form method="dialog">
+      <button type="submit" class="close-review" aria-label="關閉案例說明" autofocus>×</button>
+    </form>
+    <p id="review-law" class="review-law"></p>
+    <h2 id="review-title"></h2>
+    <p id="review-case"></p>
+    <p id="review-rule" class="review-rule"></p>
+    <a id="review-link" target="_blank" rel="noopener"></a>
+  </dialog>
+</body>
+</html>
